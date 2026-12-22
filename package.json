@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/Selenophile012/secure-pipeline-assignment-UGR-3419-16/issues"
   },
-  "homepage": "https://github.com/Selenophile012/secure-pipeline-assignment-UGR-3419-16#readme"
+  "homepage": "https://github.com/Selenophile012/secure-pipeline-assignment-UGR-3419-16#readme",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
 }
