@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "description": "An individual Secure Software Development assignment demonstrating automated security scanning and security gates in a CI/CD pipeline using GitHub Actions.",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "scripts": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Selenophile012/secure-pipeline-assignment-UGR-3419-16.git"
