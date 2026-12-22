@@ -124,6 +124,3 @@ jobs:
         uses: bridgecrewio/checkov-action@master
         with:
           directory: terraform
-'@
-
-Set-Content -Path ".github\workflows\security.yml" -Value $content
