@@ -8,6 +8,8 @@ provider "aws" {
   region = "us-west-2"
 }
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_s3_bucket" "student_data" {
   bucket = "student-data-security-assignment-demo"
 }
@@ -33,7 +35,24 @@ resource "aws_kms_key" "student_data" {
   description             = "KMS key for university student data"
   deletion_window_in_days = 30
   enable_key_rotation     = true
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "EnableAccountRootPermissions"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+        }
+        Action   = "kms:*"
+        Resource = "*"
+      }
+    ]
+  })
 }
+
+
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "student_data" {
   bucket = aws_s3_bucket.student_data.id
@@ -57,6 +76,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "student_data" {
 
     noncurrent_version_expiration {
       noncurrent_days = 90
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
     }
   }
 }
