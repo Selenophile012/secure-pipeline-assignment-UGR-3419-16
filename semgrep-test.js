@@ -1,5 +1,5 @@
 function calculate(input) {
-  return eval(input);
+  return Number(input);
 }
 
 module.exports = calculate;
