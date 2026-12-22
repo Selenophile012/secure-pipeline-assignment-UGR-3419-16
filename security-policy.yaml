@@ -1,0 +1,22 @@
+policy_version: 1
+
+scanner: trivy
+
+security_gates:
+  hard_gate:
+    severity:
+      - CRITICAL
+    exit_code: 1
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    exit_code: 0
+
+exceptions:
+  - id: CVE-2020-8203
+    package: lodash
+    affected_version: 4.17.15
+    expires_at: "2027-01-21"
+    reason: "Temporary educational exception for demonstrating time-limited vulnerability acceptance."
