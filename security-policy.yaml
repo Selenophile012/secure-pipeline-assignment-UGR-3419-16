@@ -6,6 +6,7 @@ security_gates:
   hard_gate:
     severity:
       - CRITICAL
+      - HIGH
     exit_code: 1
 
   soft_gate:
